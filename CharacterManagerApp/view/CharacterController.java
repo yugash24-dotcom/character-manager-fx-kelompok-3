@@ -26,14 +26,14 @@ public class CharacterController {
 
     @FXML
     private void handleSave() {
-        clearMessage();                                       // hapus sisa error sebelumnya
+        clearMessage();                                      
 
-        String name = nameField.getText().trim();             // 1-2. baca + bersihkan
-        String problem = validateName(name);                  // 3. validasi bentuk nama
+        String name = nameField.getText().trim();            
+        String problem = validateName(name);                  
         if (problem != null) {
-            showError(problem, nameField);                    // gagal: pesan + tandai field
-            nameField.requestFocus();                         // kursor kembali ke field bermasalah
-            return;                                           // HENTIKAN: jangan sentuh Model
+            showError(problem, nameField);                   
+            nameField.requestFocus();                        
+            return;                                           
         }
 
         int level;
