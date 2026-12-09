@@ -1,4 +1,4 @@
-package com.unpri.charactermanager;
+package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
@@ -75,10 +75,25 @@ public class CharacterController {
     private void handleSave() {
         String name = nameField.getText();
         CharacterType type = typeCombo.getValue();
-        Integer level = levelSpinner.getValue();
+
+        Integer level;
+        try {
+            // Memastikan angka yang diketik manual di Spinner ikut terbaca tanpa menekan Enter
+            String editorText = levelSpinner.getEditor().getText();
+            if (editorText != null && !editorText.trim().isEmpty()) {
+                int parsedLevel = Integer.parseInt(editorText.trim());
+                levelSpinner.getValueFactory().setValue(parsedLevel);
+            }
+            level = levelSpinner.getValue();
+        } catch (NumberFormatException e) {
+            showMessage("Level harus berupa angka!", true);
+            statusLabel.setText("Input tidak valid");
+            return;
+        }
 
         if (level == null) {
             showMessage("Level tidak valid!", true);
+            statusLabel.setText("Input tidak valid");
             return;
         }
 
@@ -124,7 +139,8 @@ public class CharacterController {
         Character strongest = manager.findStrongest();
 
         for (Character c : manager.getAllCharacters()) {
-            HBox card = createCharacterCard(c, c == strongest);
+            boolean isStrongest = strongest != null && c.equals(strongest);
+            HBox card = createCharacterCard(c, isStrongest);
             cardsBox.getChildren().add(card);
         }
     }
