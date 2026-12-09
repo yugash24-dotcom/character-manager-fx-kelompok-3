@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+  ?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets top="15.0" />
+         </padding>
+         <children>
+            <Label text="Character Manager">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="countLabel" text="Total Karakter: 0" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets top="15.0" />
+         </padding>
+         <children>
+            <Label text="Tambah Karakter">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <TextField fx:id="nameField" promptText="nama karakter" />
+            <ComboBox fx:id="typeCombo" prefWidth="150.0" />
+            <Spinner fx:id="levelSpinner" />
+            <Label fx:id="messageLabel" text="Label" />
+            <Button fx:id="saveButton" mnemonicParsing="false" text="Simpan" />
+            <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="cardsBox" prefHeight="200.0" prefWidth="100.0" />
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Label fx:id="averageLabel" text="Rata-rata Level: 0" />
+            <Label fx:id="statusLabel" text="Siap" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
