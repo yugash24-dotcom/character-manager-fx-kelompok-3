@@ -1,8 +1,5 @@
 ## Model (`com.unpri.charactermanager.model`)
 
-<<<<<<< HEAD
-Lapisan Model bertanggung jawab penuh atas struktur data inti dan penegakan aturan bisnis (validasi domain) secara mandiri tanpa ketergantungan pada komponen antarmuka pengguna (`javafx` maupun `javax.swing`).
-=======
 Lapisan Model bertanggung jawab penuh atas struktur data inti dan penegakan aturan bisnis (validasi domain) secara mandiri tanpa k# CONTRACT — Character Manager v0.7
 
 ## 1. Model (milik: [Nama Model Manager])
@@ -68,7 +65,6 @@ Class: com.unpri.charactermanager.view.CharacterController
 ## 4. Aturan Perubahan
 - Mengubah nama fx:id / method WAJIB lewat PR yang di-approve ketiga anggota.
 - PR yang mengubah kontrak diberi label "contract".etergantungan pada komponen antarmuka pengguna (`javafx` maupun `javax.swing`).
->>>>>>> 0e269d94f0bddebddbf07d9a54cf1e307e978ae7
 
 ### 1. `CharacterType` (Enum)
 Mendefinisikan kategori *role* yang valid untuk sebuah karakter:
@@ -95,8 +91,4 @@ Mengelola koleksi objek `Character` di dalam memori:
 * **Operasi Kueri & Agregasi:**
   * `findByName(String)` & `findByType(CharacterType)`: Mencari karakter berdasarkan nama atau memfilter berdasarkan *role*.
   * `findStrongest()`: Mengembalikan karakter dengan `attackPower` tertinggi, atau `null` jika daftar kosong.
-<<<<<<< HEAD
   * `getAverageLevel()`: Menghitung rata-rata `level` seluruh karakter dalam daftar; mengembalikan `0` apabila daftar karakter kosong.
-=======
-  * `getAverageLevel()`: Menghitung rata-rata `level` seluruh karakter dalam daftar; mengembalikan `0` apabila daftar karakter kosong.
->>>>>>> 0e269d94f0bddebddbf07d9a54cf1e307e978ae7
