@@ -1,0 +1,20 @@
+# Folder hasil compile Maven
+target/
+
+# File binary Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Folder konfigurasi lokal editor / IDE
+.vscode/
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
