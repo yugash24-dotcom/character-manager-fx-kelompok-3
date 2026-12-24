@@ -45,12 +45,12 @@ public class CharacterController {
     private VBox cardsBox;
 
     @FXML
-    private Label averageLabel;
+    private Label avgLevelLabel;
 
     @FXML
     private Label statusLabel;
 
-    private final CharacterManager manager = new CharacterManager();
+    private CharacterManager manager;
 
     @FXML
     public void initialize() {
@@ -65,44 +65,59 @@ public class CharacterController {
         messageLabel.setText("");
         cardsBox.setSpacing(8.0);
         cardsBox.setPadding(new Insets(10.0));
-
-        saveButton.setOnAction(event -> handleSave());
-        resetButton.setOnAction(event -> handleReset());
-
-        updateSummary();
     }
 
-    private void handleSave() {
-        String name = nameField.getText();
+    public void setManager(CharacterManager manager) {
+        this.manager = manager;
+        refreshList();
+    }
+
+    private String validateName(String rawName) {
+        if (rawName == null || rawName.trim().isEmpty()) {
+            return "Nama wajib diisi!";
+        }
+        String cleaned = rawName.trim();
+        if (manager != null && manager.isNameTaken(cleaned)) {
+            return "Nama '" + cleaned + "' sudah terdaftar!";
+        }
+        return null;
+    }
+
+    @FXML
+    public void handleSave() {
+        if (manager == null) {
+            showMessage("Model belum diinisialisasi!", true);
+            return;
+        }
+
+        String rawName = nameField.getText();
+        String nameError = validateName(rawName);
+        if (nameError != null) {
+            showMessage(nameError, true);
+            statusLabel.setText("Input nama tidak valid");
+            return;
+        }
+
+        String cleanedName = rawName.trim();
         CharacterType type = typeCombo.getValue();
 
-        Integer level;
+        int level;
         try {
-            // Memastikan angka yang diketik manual di Spinner ikut terbaca tanpa menekan Enter
-            String editorText = levelSpinner.getEditor().getText();
-            if (editorText != null && !editorText.trim().isEmpty()) {
-                int parsedLevel = Integer.parseInt(editorText.trim());
-                levelSpinner.getValueFactory().setValue(parsedLevel);
-            }
-            level = levelSpinner.getValue();
+            String levelText = levelSpinner.getEditor().getText().trim();
+            level = Integer.parseInt(levelText);
+            levelSpinner.getValueFactory().setValue(level);
         } catch (NumberFormatException e) {
-            showMessage("Level harus berupa angka!", true);
-            statusLabel.setText("Input tidak valid");
-            return;
-        }
-
-        if (level == null) {
-            showMessage("Level tidak valid!", true);
-            statusLabel.setText("Input tidak valid");
+            showMessage("Level harus berupa angka bulat!", true);
+            statusLabel.setText("Input level tidak valid");
             return;
         }
 
         try {
-            Character newCharacter = new Character(name, type, level);
-
+            Character newCharacter = new Character(cleanedName, type, level);
             boolean added = manager.addCharacter(newCharacter);
+
             if (!added) {
-                showMessage("Nama '" + newCharacter.getName() + "' sudah terdaftar!", true);
+                showMessage("Nama '" + cleanedName + "' sudah terdaftar!", true);
                 statusLabel.setText("Gagal menyimpan (duplikat)");
                 return;
             }
@@ -110,19 +125,43 @@ public class CharacterController {
             showMessage("Karakter '" + newCharacter.getName() + "' berhasil disimpan.", false);
             statusLabel.setText("Menambahkan: " + newCharacter.getName());
             clearForm();
-            refreshCards();
-            updateSummary();
+            refreshList();
 
         } catch (IllegalArgumentException e) {
             showMessage(e.getMessage(), true);
-            statusLabel.setText("Input tidak valid");
+            statusLabel.setText("Aturan model dilanggar");
         }
     }
 
-    private void handleReset() {
+    @FXML
+    public void handleReset() {
         clearForm();
         messageLabel.setText("");
         statusLabel.setText("Form direset");
+    }
+
+    public void refreshList() {
+        if (manager == null) return;
+
+        cardsBox.getChildren().clear();
+
+        if (manager.getTotalCharacters() == 0) {
+            Label emptyLabel = new Label("Belum ada karakter. Silakan tambahkan karakter baru di panel kiri.");
+            emptyLabel.setStyle("-fx-text-fill: #57606a; -fx-font-style: italic;");
+            cardsBox.getChildren().add(emptyLabel);
+        } else {
+            Character strongest = manager.findStrongest();
+            for (Character c : manager.getAllCharacters()) {
+                HBox card = createCharacterCard(c, c == strongest);
+                cardsBox.getChildren().add(card);
+            }
+        }
+
+        int total = manager.getTotalCharacters();
+        double avg = manager.getAverageLevel();
+
+        countLabel.setText("Total Karakter: " + total + " / " + CharacterManager.MAX_CHARACTERS);
+        avgLevelLabel.setText(String.format("Rata-rata Level: %.1f", avg));
     }
 
     private void clearForm() {
@@ -132,17 +171,6 @@ public class CharacterController {
             levelSpinner.getValueFactory().setValue(1);
         }
         nameField.requestFocus();
-    }
-
-    private void refreshCards() {
-        cardsBox.getChildren().clear();
-        Character strongest = manager.findStrongest();
-
-        for (Character c : manager.getAllCharacters()) {
-            boolean isStrongest = strongest != null && c.equals(strongest);
-            HBox card = createCharacterCard(c, isStrongest);
-            cardsBox.getChildren().add(card);
-        }
     }
 
     private HBox createCharacterCard(Character c, boolean isStrongest) {
@@ -177,21 +205,12 @@ public class CharacterController {
             if (manager.removeCharacter(c.getName())) {
                 showMessage("Karakter '" + c.getName() + "' dihapus.", false);
                 statusLabel.setText("Menghapus: " + c.getName());
-                refreshCards();
-                updateSummary();
+                refreshList();
             }
         });
 
         card.getChildren().addAll(infoBox, spacer, deleteButton);
         return card;
-    }
-
-    private void updateSummary() {
-        int total = manager.getTotalCharacters();
-        double avg = manager.getAverageLevel();
-
-        countLabel.setText("Total Karakter: " + total + " / " + CharacterManager.MAX_CHARACTERS);
-        averageLabel.setText(String.format("Rata-rata Level: %.1f", avg));
     }
 
     private void showMessage(String text, boolean isError) {
