@@ -9,47 +9,54 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-            prefHeight="500.0" prefWidth="700.0"
-            xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
-            fx:controller="com.unpri.charactermanager.view.CharacterController">
+<BorderPane prefHeight="500.0" prefWidth="750.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.unpri.charactermanager.view.CharacterController">
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="15.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f6f8fa; -fx-border-color: #d0d7de; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
+            <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
          </padding>
          <children>
-            <Label text="Character Manager">
+            <Label text="Character Manager v0.7">
                <font>
-                  <Font size="22.0" />
+                  <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Label fx:id="countLabel" text="Total Karakter: 0" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="countLabel" text="Total Karakter: 0 / 20">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
          </children>
       </HBox>
    </top>
    <left>
-      <VBox prefWidth="220.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <VBox prefWidth="240.0" spacing="10.0" style="-fx-border-color: #d0d7de; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
          </padding>
          <children>
             <Label text="Tambah Karakter">
                <font>
-                  <Font size="18.0" />
+                  <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <TextField fx:id="nameField" promptText="Nama karakter" />
+            <Label text="Nama Karakter:" />
+            <TextField fx:id="nameField" onAction="#handleSave" promptText="Masukkan nama karakter" />
+            <Label text="Role / Tipe:" />
             <ComboBox fx:id="typeCombo" maxWidth="1.7976931348623157E308" />
+            <Label text="Level (1 - 99):" />
             <Spinner fx:id="levelSpinner" maxWidth="1.7976931348623157E308" />
-            <Label fx:id="messageLabel" text="Label" wrapText="true" />
-            <HBox spacing="10.0">
+            <Label fx:id="messageLabel" wrapText="true" />
+            <HBox spacing="8.0">
                <children>
-                  <Button fx:id="saveButton" mnemonicParsing="false" text="Simpan" />
-                  <Button fx:id="resetButton" mnemonicParsing="false" text="Reset" />
+                  <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave" style="-fx-background-color: #1f883d; -fx-text-fill: white; -fx-font-weight: bold;" text="Simpan" />
+                  <Button fx:id="resetButton" mnemonicParsing="false" onAction="#handleReset" text="Reset" />
                </children>
             </HBox>
          </children>
@@ -63,12 +70,13 @@
       </ScrollPane>
    </center>
    <bottom>
-      <HBox alignment="CENTER_LEFT" spacing="15.0" BorderPane.alignment="CENTER_LEFT">
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #f6f8fa; -fx-border-color: #d0d7de; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER_LEFT">
          <padding>
-            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+            <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
          </padding>
          <children>
-            <Label fx:id="averageLabel" text="Rata-rata Level: 0" />
+            <Label fx:id="avgLevelLabel" text="Rata-rata Level: 0.0" />
+            <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="statusLabel" text="Siap" />
          </children>
       </HBox>
